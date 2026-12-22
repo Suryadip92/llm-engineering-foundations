@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Extractor</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <h1>AI Text Extractor</h1>
+            <p>Extract structured information from unstructured text using AI.</p>
+        </header>
+
+        <section class="input-section">
+
+            <form id="extract-form">
+
+                <label for="input-text">Enter Your Text</label>
+
+                <textarea
+                    id="input-text"
+                    name="text"
+                    placeholder="Example: Rahul paid 1500 rupees on 15 December 2026..."
+                    required
+                ></textarea>
+
+                <button type="submit" id="submit-btn">
+                    Extract Information
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="result-section" id="result-section">
+
+            <h2>Extracted Information</h2>
+
+            <div class="result-card">
+
+                <div class="result-item">
+                    <span>Name</span>
+                    <strong id="result-name">--</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Date</span>
+                    <strong id="result-date">--</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Amount</span>
+                    <strong id="result-amount">--</strong>
+                </div>
+
+            </div>
+
+            <p id="status-message">Results will appear here.</p>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

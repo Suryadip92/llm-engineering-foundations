@@ -1,48 +1,39 @@
-# LLM Engineering Foundations
+﻿# AI Text Information Extractor
 
-A small FastAPI project with a health check endpoint.
+A full-stack application that extracts structured transaction details (`name`, `date`, and `amount`) from unstructured text using a Groq LLM, validated with Pydantic.
+
+## Features
+
+- FastAPI backend with `POST /api/extract` and `GET /health` endpoints
+- Structured LLM output parsing, Pydantic validation, and retry handling
+- Lightweight HTML/CSS/JavaScript frontend
+- Automated API tests with the Groq API mocked
 
 ## Project Structure
 
-- `main.py` — FastAPI application with the `/health` endpoint
-- `requirements.txt` — Python dependencies
-- `.gitignore` — files to keep out of Git
-
-## Health Check Endpoint
-
-`GET /health` returns the service status, current UTC timestamp, and uptime in seconds.
-
-Example response:
-
-```json
-{
-  "status": "healthy",
-  "timestamp": "2026-12-22T10:00:00.000000+00:00",
-  "uptime_seconds": 1.23
-}
+```text
+backend/     FastAPI application, settings, schemas, API routes, extraction service
+frontend/    Static web UI (index.html, css, js)
+tests/       API tests (Groq mocked)
+.env.example Environment variable template (copy to .env locally)
 ```
 
-## Setup
-
-Install the dependencies:
+## Getting Started
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env   # set GROQ_API_KEY in your local .env
+python -m uvicorn backend.main:app --reload
 ```
 
-Run the app:
+Serve the frontend with `python -m http.server 5500 --directory frontend` and open `http://127.0.0.1:5500`.
+
+API docs are available at `http://127.0.0.1:8000/docs`.
+
+## Tests
 
 ```bash
-python main.py
+python -m pytest -q
 ```
 
-Or use uvicorn directly:
-
-```bash
-uvicorn main:app --reload
-```
-
-Then open:
-
-- Health check: http://127.0.0.1:8000/health
-- Interactive API docs: http://127.0.0.1:8000/docs
+> Keep `.env` and real API credentials out of version control.
